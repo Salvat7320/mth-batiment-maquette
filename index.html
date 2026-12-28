@@ -92,7 +92,7 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.14; letter-spacing
 .compare .etiq.d { right: 18px; }
 .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .compare:has(input:focus-visible) { outline: 3px solid var(--bleu); outline-offset: 4px; }
-.legende { margin-top: 18px; color: var(--gris); font-size: .9375rem; }
+.compare .legende { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); padding: 8px 16px; border-radius: 20px; background: rgba(0,0,0,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font-size: .875rem; font-weight: 500; line-height: 1.3; text-align: center; pointer-events: none; }
 
 /* Phrase forte */
 .phrase { text-align: center; }
@@ -247,9 +247,9 @@ form.demande .bouton { width: 100%; }
           <span class="poignee"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           <span class="etiq g">Avant</span>
           <span class="etiq d">Après</span>
+          <span class="legende">Un chantier MTH Bâtiment.<span class="geste"> Faites glisser pour comparer.</span></span>
           <input type="range" id="curseur" min="0" max="100" value="50" step="1" aria-label="Comparer la façade avant et après les travaux">
         </div>
-        <p class="legende">Un chantier MTH Bâtiment. Faites glisser pour comparer.</p>
       </div>
     </div>
   </section>
@@ -469,15 +469,15 @@ form.demande .bouton { width: 100%; }
   function arreter() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
 
   // Ressort amorti (sans rebond) : part toujours de la position réellement affichée
-  function ressort(cible) {
+  function ressort(cible, raideur, ensuite) {
     arreter();
     var v = 0, dernier = performance.now();
     (function pas(t) {
       var dt = Math.min(0.032, (t - dernier) / 1000); dernier = t;
-      var k = 120, c = 2 * Math.sqrt(k);
+      var k = raideur || 120, c = 2 * Math.sqrt(k);
       v += (k * (cible - pos) - c * v) * dt;
       poser(pos + v * dt);
-      if (Math.abs(cible - pos) < 0.05 && Math.abs(v) < 0.05) { poser(cible); anim = null; return; }
+      if (Math.abs(cible - pos) < 0.05 && Math.abs(v) < 0.05) { poser(cible); anim = null; if (ensuite) ensuite(); return; }
       anim = requestAnimationFrame(pas);
     })(dernier);
   }
@@ -508,14 +508,32 @@ form.demande .bouton { width: 100%; }
   champ.addEventListener('input', function () { arreter(); poser(+champ.value); });
 
   poser(50);
-  // Un seul mouvement à l'arrivée, pour montrer que la photo se compare
+  // Invitation à toucher : la ligne va et vient, puis recommence de temps en temps.
+  // Tout s'arrête pour de bon dès que le visiteur touche la photo.
+  var touche = false, visible = false, rappel = null, tours = 0;
+  var geste = boite.querySelector('.geste');
+  function allerRetour() {
+    if (touche || pris || !visible || tours >= 3) return;
+    tours++;
+    ressort(74, 26, function () {
+      if (touche) return;
+      ressort(26, 26, function () {
+        if (touche) return;
+        ressort(50, 26, function () { rappel = setTimeout(allerRetour, 5000); });
+      });
+    });
+  }
+  // Une fois le geste compris, la consigne s'efface : il ne reste que le nom du chantier
+  function fini() { if (touche) return; touche = true; clearTimeout(rappel); if (geste) geste.hidden = true; }
+  boite.addEventListener('pointerdown', fini);
+  champ.addEventListener('input', fini);
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!calme && 'IntersectionObserver' in window) {
-    poser(86);
-    var vu = new IntersectionObserver(function (entrees) {
-      if (entrees[0].isIntersecting) { vu.disconnect(); setTimeout(function () { if (!pris) ressort(50); }, 450); }
-    }, { threshold: 0.3 });
-    vu.observe(boite);
+    new IntersectionObserver(function (entrees) {
+      visible = entrees[0].isIntersecting;
+      clearTimeout(rappel);
+      if (visible && !touche && !anim) rappel = setTimeout(allerRetour, 500);
+    }, { threshold: 0.3 }).observe(boite);
   }
 })();
 
