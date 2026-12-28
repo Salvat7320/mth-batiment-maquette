@@ -223,6 +223,27 @@ form.demande .bouton { width: 100%; }
 @media (prefers-reduced-transparency: reduce) {
   .entete, .barre-mobile { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Menu sur téléphone : un bouton ouvre la liste des rubriques sous la barre */
+.menu-btn { display: none; }
+@media (max-width: 860px) {
+  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--encre); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s; }
+  .menu-btn:active { background: rgba(0,0,0,.08); }
+  .menu-btn span { grid-area: 1 / 1; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s cubic-bezier(.3,.7,.2,1); }
+  .menu-btn span:first-child { transform: translateY(-4px); }
+  .menu-btn span:last-child { transform: translateY(4px); }
+  .entete.ouvert .menu-btn span:first-child { transform: rotate(45deg); }
+  .entete.ouvert .menu-btn span:last-child { transform: rotate(-45deg); }
+  .entete .cadre { gap: 10px; }
+  .entete nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; margin: 0; flex-direction: column; gap: 0; padding: 6px 22px 14px; background: rgba(255,255,255,.98); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--trait); box-shadow: 0 24px 40px -24px rgba(0,0,0,.25); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .22s ease, transform .22s ease, visibility 0s .22s; }
+  .entete.ouvert nav { visibility: visible; opacity: 1; transform: none; transition: opacity .22s ease, transform .22s ease; }
+  .entete nav a { padding: 15px 2px; border-radius: 0; font-size: 1.1875rem; font-weight: 500; color: var(--encre); border-bottom: 1px solid var(--trait); }
+  .entete nav a:last-child { border-bottom: 0; }
+  .entete nav a:hover, .entete nav a.actif { background: none; }
+  .entete nav a.actif { color: var(--bleu); }
+}
+@media (max-width: 520px) { .entete nav { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { .entete nav, .menu-btn span { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -234,13 +255,14 @@ form.demande .bouton { width: 100%; }
     <a class="marque" href="#haut" aria-label="MTH Bâtiment, retour en haut de la page">
       <img src="images/logo.png" alt="MTH Bâtiment" width="46" height="46">
     </a>
-    <nav aria-label="Menu principal">
+    <nav id="menu" aria-label="Menu principal">
       <a href="#travaux">Travaux</a>
       <a href="#chantiers">Chantiers</a>
       <a href="#deroulement">Déroulement</a>
       <a href="#devis">Contact</a>
     </nav>
     <a class="bouton petit" href="#devis">Devis gratuit</a>
+    <button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -617,6 +639,22 @@ document.getElementById('demande').addEventListener('submit', function (e) {
   document.getElementById('etat').textContent = "Votre messagerie doit s'ouvrir avec la demande prête à envoyer. Si rien ne s'ouvre, appelez le 07 66 63 28 21 ou écrivez à mth-batiment@mail.fr.";
 });
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})
+// Menu sur téléphone : ouvrir, refermer au choix d'une rubrique, à Échap ou en touchant ailleurs
+(function () {
+  var entete = document.querySelector('.entete');
+  var bouton = entete.querySelector('.menu-btn');
+  if (!bouton) return;
+  function regler(ouvert) {
+    entete.classList.toggle('ouvert', ouvert);
+    bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    bouton.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+  bouton.addEventListener('click', function () { regler(!entete.classList.contains('ouvert')); });
+  entete.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) regler(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') regler(false); });
+  document.addEventListener('pointerdown', function (e) { if (!entete.contains(e.target)) regler(false); });
+})();
+</script>
 </body>
 </html>
