@@ -161,7 +161,10 @@ form.demande .bouton { width: 100%; }
 
 /* Pied */
 .pied { background: var(--fond); border-top: 1px solid var(--trait); color: var(--gris); font-size: .875rem; padding: 26px 0 30px; }
-.pied .cadre { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+.pied .cadre { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.pied img { width: 56px; height: auto; }
+.pied .nom { line-height: 1.5; }
+.pied .reseaux { margin-left: auto; }
 .pied .reseaux { display: flex; gap: 22px; }
 .pied .reseaux a { display: inline-flex; align-items: center; gap: 8px; color: var(--encre); font-weight: 500; text-decoration: none; }
 .pied .reseaux svg { width: 22px; height: 22px; }
@@ -178,7 +181,9 @@ form.demande .bouton { width: 100%; }
   .tuile { aspect-ratio: 4 / 5; }
   .etapes { grid-template-columns: 1fr 1fr; }
   .compare { aspect-ratio: 4 / 5; border-radius: 22px; }
-  .pied { padding-bottom: 104px; }
+  .pied { padding: 36px 0 112px; }
+  .pied .cadre { flex-direction: column; text-align: center; gap: 14px; }
+  .pied .reseaux { margin-left: 0; justify-content: center; margin-top: 6px; }
   .barre-mobile { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(255,255,255,.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 34px rgba(0,0,0,.2), 0 0 0 1px rgba(0,0,0,.06); }
   .barre-mobile .bouton { min-height: 46px; padding: 0 12px; }
 }
@@ -437,8 +442,8 @@ form.demande .bouton { width: 100%; }
 
 <footer class="pied">
   <div class="cadre">
-    <p>MTH Bâtiment, spécialiste de la façade.</p>
-    <p>Nord (59) et Pas-de-Calais (62)</p>
+    <img src="images/logo.png" alt="MTH Bâtiment" width="56" height="57" loading="lazy">
+    <p class="nom">MTH Bâtiment, spécialiste de la façade.<br>Nord (59) et Pas-de-Calais (62)</p>
     <p class="reseaux">
       <a href="https://facebook.com/Mth%20b%C3%A2timent" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.8-4.67 4.54-4.67 1.31 0 2.68.24 2.68.24v2.95h-1.5c-1.5 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/></svg>Facebook</a>
       <a href="https://instagram.com/Mth_batiment" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
