@@ -170,13 +170,25 @@ form.demande .bouton { width: 100%; }
 .pied .reseaux svg { width: 22px; height: 22px; }
 .pied .reseaux a:hover { color: var(--bleu); }
 
+/* Défilement au doigt sur téléphone : les points indiquent où l'on est */
+.points { display: none; }
+
 /* Barre d'appel sur téléphone */
 .barre-mobile { display: none; }
 
 @media (max-width: 860px) {
   .entete nav { display: none; }
   .entete .bouton { margin-left: auto; }
-  .tuiles, .paires, .devis .grille { grid-template-columns: 1fr; }
+  .devis .grille { grid-template-columns: 1fr; }
+  .defile { --marge: 22px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); scroll-padding-inline: var(--marge); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .defile::-webkit-scrollbar { display: none; }
+  .paires.defile { align-items: flex-start; }
+  .defile > * { flex: 0 0 86%; min-width: 0; scroll-snap-align: center; }
+  .points { display: flex; justify-content: center; gap: 2px; margin-top: 12px; }
+  .points button { width: 26px; height: 26px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+  .points button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .25; transition: opacity .2s, transform .2s; }
+  .points button[aria-current="true"]::before { opacity: 1; transform: scale(1.15); }
+  .chantiers .points { color: #fff; }
   .vue-large img { aspect-ratio: 4 / 3; }
   .tuile { aspect-ratio: 4 / 5; }
   .etapes { grid-template-columns: 1fr 1fr; }
@@ -196,6 +208,7 @@ form.demande .bouton { width: 100%; }
   .etapes li::before { font-size: 2rem; margin-bottom: 0; grid-row: span 2; }
   .etapes p { margin-top: 4px; }
   .cadre { width: min(100% - 32px, var(--large)); }
+  .defile { --marge: 16px; }
   .actions .bouton { width: 100%; }
   .etapes { grid-template-columns: 1fr; }
   form.demande { grid-template-columns: 1fr; }
@@ -246,8 +259,8 @@ form.demande .bouton { width: 100%; }
       </div>
       <div class="scene">
         <div class="compare" id="compare">
-          <img src="images/apres.jpg" alt="Extension de maison après les travaux : enduit clair, lisse et régulier" width="1024" height="1536" fetchpriority="high">
-          <img class="avant" src="images/avant.jpg" alt="La même extension avant les travaux : murs en parpaings bruts" width="1024" height="1536">
+          <img src="images/apres.webp" alt="Extension de maison après les travaux : enduit clair, lisse et régulier" width="1024" height="1536" fetchpriority="high">
+          <img class="avant" src="images/avant.webp" alt="La même extension avant les travaux : murs en parpaings bruts" width="1024" height="1536">
           <span class="ligne"></span>
           <span class="poignee"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           <span class="etiq g">Avant</span>
@@ -263,7 +276,7 @@ form.demande .bouton { width: 100%; }
     <div class="cadre">
       <p><strong>Un seul artisan vous suit,</strong> du premier appel à la dernière finition. <strong>Le devis est gratuit,</strong> le déplacement aussi.</p>
       <figure class="vue-large">
-        <img src="images/ambiance-facade.jpg" alt="" loading="lazy" width="1536" height="1024">
+        <img src="images/ambiance-facade.webp" alt="" loading="lazy" width="1350" height="900">
       </figure>
     </div>
   </section>
@@ -274,9 +287,9 @@ form.demande .bouton { width: 100%; }
         <h2>Quatre savoir-faire.<br>Une spécialité : la façade.</h2>
         <p>Une façade qui laisse passer le froid, qui noircit ou dont les joints s'effritent : à chaque problème, sa solution.</p>
       </div>
-      <div class="tuiles">
+      <div class="tuiles defile">
         <article class="tuile">
-          <img src="images/ambiance-isolation.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <img src="images/ambiance-isolation.webp" alt="" loading="lazy" width="900" height="900">
           <div class="texte">
             <h3>Isolation par l'extérieur</h3>
             <p>L'isolant est posé sur les murs extérieurs, puis recouvert de sa finition. La maison garde sa chaleur, sans perdre un centimètre à l'intérieur.</p>
@@ -284,7 +297,7 @@ form.demande .bouton { width: 100%; }
           </div>
         </article>
         <article class="tuile">
-          <img src="images/ambiance-enduit.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <img src="images/ambiance-enduit.webp" alt="" loading="lazy" width="900" height="900">
           <div class="texte">
             <h3>Enduit projeté</h3>
             <p>Projeté à la machine, dressé à la main. Il protège le mur de la pluie et lui donne une finition nette, dans la teinte de votre choix.</p>
@@ -292,7 +305,7 @@ form.demande .bouton { width: 100%; }
           </div>
         </article>
         <article class="tuile">
-          <img src="images/ambiance-sablage.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <img src="images/ambiance-sablage.webp" alt="" loading="lazy" width="900" height="900">
           <div class="texte">
             <h3>Sablage</h3>
             <p>Le sablage décape la brique ou la pierre : peinture, pollution et traces noires disparaissent. Le matériau retrouve sa couleur d'origine.</p>
@@ -300,7 +313,7 @@ form.demande .bouton { width: 100%; }
           </div>
         </article>
         <article class="tuile">
-          <img src="images/ambiance-rejointoiement.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <img src="images/ambiance-rejointoiement.webp" alt="" loading="lazy" width="900" height="900">
           <div class="texte">
             <h3>Rejointoiement</h3>
             <p>Les anciens joints sont creusés puis refaits un par un. Le mur redevient étanche et les briques sont remises en valeur.</p>
@@ -317,44 +330,44 @@ form.demande .bouton { width: 100%; }
         <h2>Nos chantiers. Avant, après.</h2>
         <p>Des photos prises sur place, par nous, avant de commencer et une fois le travail terminé.</p>
       </div>
-      <div class="paires">
+      <div class="paires defile">
         <figure class="paire">
           <div class="duo">
-            <div class="vue"><img src="images/facade-avant.jpg" alt="Façade de maison avant les travaux, échafaudage en place" loading="lazy" width="460" height="480"><span>Avant</span></div>
-            <div class="vue"><img src="images/facade-apres.jpg" alt="La même façade après les travaux, enduit clair" loading="lazy" width="460" height="480"><span>Après</span></div>
+            <div class="vue"><img src="images/facade-avant.webp" alt="Façade de maison avant les travaux, échafaudage en place" loading="lazy" width="460" height="480"><span>Avant</span></div>
+            <div class="vue"><img src="images/facade-apres.webp" alt="La même façade après les travaux, enduit clair" loading="lazy" width="460" height="480"><span>Après</span></div>
           </div>
           <figcaption>Façade de maison de ville</figcaption>
         </figure>
         <figure class="paire">
           <div class="duo">
-            <div class="vue"><img src="images/pignon-avant.jpg" alt="Pignon de maison avant les travaux" loading="lazy" width="612" height="614"><span>Avant</span></div>
-            <div class="vue"><img src="images/pignon-apres.jpg" alt="Le même pignon après les travaux, aspect brique" loading="lazy" width="598" height="598"><span>Après</span></div>
+            <div class="vue"><img src="images/pignon-avant.webp" alt="Pignon de maison avant les travaux" loading="lazy" width="612" height="614"><span>Avant</span></div>
+            <div class="vue"><img src="images/pignon-apres.webp" alt="Le même pignon après les travaux, aspect brique" loading="lazy" width="598" height="598"><span>Après</span></div>
           </div>
           <figcaption>Pignon sur rue</figcaption>
         </figure>
         <figure class="paire">
           <div class="duo">
-            <div class="vue"><img src="images/mur-avant.jpg" alt="Mur de côté en parpaings avant les travaux" loading="lazy" width="612" height="611"><span>Avant</span></div>
-            <div class="vue"><img src="images/mur-apres.jpg" alt="Le même mur après les travaux, aspect brique" loading="lazy" width="614" height="611"><span>Après</span></div>
+            <div class="vue"><img src="images/mur-avant.webp" alt="Mur de côté en parpaings avant les travaux" loading="lazy" width="612" height="611"><span>Avant</span></div>
+            <div class="vue"><img src="images/mur-apres.webp" alt="Le même mur après les travaux, aspect brique" loading="lazy" width="614" height="611"><span>Après</span></div>
           </div>
           <figcaption>Mur de côté</figcaption>
         </figure>
         <figure class="paire">
           <div class="duo">
-            <div class="vue"><img src="images/garage1-avant.jpg" alt="Garage avant les travaux, murs jaunis" loading="lazy" width="564" height="669"><span>Avant</span></div>
-            <div class="vue"><img src="images/garage1-apres.jpg" alt="Le même garage après les travaux, enduit gris" loading="lazy" width="577" height="669"><span>Après</span></div>
+            <div class="vue"><img src="images/garage1-avant.webp" alt="Garage avant les travaux, murs jaunis" loading="lazy" width="564" height="669"><span>Avant</span></div>
+            <div class="vue"><img src="images/garage1-apres.webp" alt="Le même garage après les travaux, enduit gris" loading="lazy" width="577" height="669"><span>Après</span></div>
           </div>
           <figcaption>Garage, vue de face</figcaption>
         </figure>
         <figure class="paire">
           <div class="duo">
-            <div class="vue"><img src="images/garage2-avant.jpg" alt="Garage vu de côté avant les travaux" loading="lazy" width="564" height="668"><span>Avant</span></div>
-            <div class="vue"><img src="images/garage2-apres.jpg" alt="Le même garage vu de côté après les travaux, enduit gris" loading="lazy" width="577" height="668"><span>Après</span></div>
+            <div class="vue"><img src="images/garage2-avant.webp" alt="Garage vu de côté avant les travaux" loading="lazy" width="564" height="668"><span>Avant</span></div>
+            <div class="vue"><img src="images/garage2-apres.webp" alt="Le même garage vu de côté après les travaux, enduit gris" loading="lazy" width="577" height="668"><span>Après</span></div>
           </div>
           <figcaption>Garage, vue de côté</figcaption>
         </figure>
         <figure class="paire large">
-          <div class="vue"><img src="images/chantier.jpg" alt="Échafaudage monté sur la façade d'une maison pendant un chantier MTH Bâtiment" loading="lazy" width="1170" height="725"></div>
+          <div class="vue"><img src="images/chantier.webp" alt="Échafaudage monté sur la façade d'une maison pendant un chantier MTH Bâtiment" loading="lazy" width="1170" height="725"></div>
           <figcaption>Chantier en cours<small>Échafaudage en place sur une façade en briques</small></figcaption>
         </figure>
       </div>
@@ -562,6 +575,36 @@ form.demande .bouton { width: 100%; }
   addEventListener('load', marquer);
   marquer();
 })();
+
+// Défilement au doigt : des points sous chaque rangée, cliquables, qui suivent le balayage
+[].forEach.call(document.querySelectorAll('.defile'), function (rangee) {
+  var cartes = [].slice.call(rangee.children);
+  var points = document.createElement('div');
+  points.className = 'points';
+  var boutons = cartes.map(function (carte, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Voir l\u2019élément ' + (i + 1) + ' sur ' + cartes.length);
+    b.addEventListener('click', function () {
+      rangee.scrollTo({ left: carte.offsetLeft - (rangee.clientWidth - carte.offsetWidth) / 2, behavior: 'smooth' });
+    });
+    points.appendChild(b);
+    return b;
+  });
+  rangee.after(points);
+  var attente = false;
+  function suivre() {
+    attente = false;
+    var milieu = rangee.scrollLeft + rangee.clientWidth / 2, proche = 0, ecart = Infinity;
+    cartes.forEach(function (c, i) {
+      var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - milieu);
+      if (d < ecart) { ecart = d; proche = i; }
+    });
+    boutons.forEach(function (b, i) { b.setAttribute('aria-current', i === proche ? 'true' : 'false'); });
+  }
+  rangee.addEventListener('scroll', function () { if (!attente) { attente = true; requestAnimationFrame(suivre); } }, { passive: true });
+  suivre();
+});
 
 // Demande de devis : prépare l'e-mail
 document.getElementById('demande').addEventListener('submit', function (e) {
