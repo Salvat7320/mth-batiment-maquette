@@ -170,15 +170,10 @@ form.demande .bouton { width: 100%; }
 /* Barre d'appel sur téléphone */
 .barre-mobile { display: none; }
 
-/* Textes courts réservés au téléphone */
-.court { display: none; }
-
 @media (max-width: 860px) {
   .entete nav { display: none; }
   .entete .bouton { margin-left: auto; }
   .tuiles, .paires, .devis .grille { grid-template-columns: 1fr; }
-  .long { display: none; }
-  .court { display: block; }
   .vue-large img { aspect-ratio: 4 / 3; }
   .tuile { aspect-ratio: 4 / 5; }
   .etapes { grid-template-columns: 1fr 1fr; }
@@ -189,14 +184,12 @@ form.demande .bouton { width: 100%; }
 }
 @media (max-width: 520px) {
   :root { --rayon: 22px; }
-  .tuile .pour { display: none; }
   .bloc { padding-block: 64px; }
   .phrase.bloc { padding-block: 52px; }
-  .tuile { aspect-ratio: 1 / 1; }
   .tuile p { font-size: 1rem; }
   .etapes li { padding: 20px 20px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; }
   .etapes li::before { font-size: 2rem; margin-bottom: 0; grid-row: span 2; }
-  .etapes p { display: none; }
+  .etapes p { margin-top: 4px; }
   .cadre { width: min(100% - 32px, var(--large)); }
   .actions .bouton { width: 100%; }
   .etapes { grid-template-columns: 1fr; }
@@ -238,8 +231,7 @@ form.demande .bouton { width: 100%; }
   <section class="ouverture">
     <div class="cadre">
       <h1>Votre façade,<br>comme neuve.</h1>
-      <p class="sous long">MTH Bâtiment isole, enduit, sable et rejointoie les façades des maisons du Nord et du Pas-de-Calais.</p>
-      <p class="sous court">Façadier dans le Nord et le Pas-de-Calais.</p>
+      <p class="sous">MTH Bâtiment isole, enduit, sable et rejointoie les façades des maisons du Nord et du Pas-de-Calais.</p>
       <div class="actions">
         <a class="bouton" href="#devis">Demander un devis gratuit</a>
         <a class="bouton second" href="tel:+33766632821">
@@ -318,7 +310,7 @@ form.demande .bouton { width: 100%; }
     <div class="cadre">
       <div class="tete">
         <h2>Nos chantiers. Avant, après.</h2>
-        <p class="long">Des photos prises sur place, par nous, avant de commencer et une fois le travail terminé.</p>
+        <p>Des photos prises sur place, par nous, avant de commencer et une fois le travail terminé.</p>
       </div>
       <div class="paires">
         <figure class="paire">
@@ -394,8 +386,7 @@ form.demande .bouton { width: 100%; }
     <div class="cadre">
       <div class="tete">
         <h2>Parlons de votre façade.</h2>
-        <p class="long">Dites-nous où se trouve la maison et ce que vous voulez refaire. Nous vous rappelons pour fixer un rendez-vous sur place.</p>
-        <p class="court">Nous vous rappelons pour fixer un rendez-vous sur place.</p>
+        <p>Dites-nous où se trouve la maison et ce que vous voulez refaire. Nous vous rappelons pour fixer un rendez-vous sur place.</p>
       </div>
       <div class="grille">
         <ul class="carte coordonnees">
