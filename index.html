@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTH Bâtiment, façadier dans le Nord et le Pas-de-Calais | Devis gratuit</title>
+<meta name="claude:search" content="Maquette de proposition de site web pour MTH Bâtiment, façadier dans le Nord et le Pas-de-Calais. Une seule page claire et épurée : curseur photo avant/après à faire glisser, quatre travaux de façade, galerie de chantiers avant et après, étapes d'un chantier et formulaire de demande de devis. Site vitrine d'artisan, page d'accueil, refonte.">
+<meta name="description" content="MTH Bâtiment refait vos façades dans le Nord (59) et le Pas-de-Calais (62) : isolation par l'extérieur, enduit projeté, sablage, rejointoiement. Devis gratuit, déplacement compris.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "MTH Bâtiment",
+  "description": "Travaux de façade : isolation par l'extérieur, enduit projeté, sablage, rejointoiement.",
+  "telephone": "+33766632821",
+  "email": "mth-batiment@mail.fr",
+  "url": "https://www.mth-batiment.fr",
+  "areaServed": ["Nord", "Pas-de-Calais"],
+  "openingHours": "Mo-Sa 08:00-17:30"
+}
+</script>
+<style>
+:root {
+  --bleu: #0a62d6;
+  --bleu-presse: #084fae;
+  --encre: #1d1d1f;
+  --gris: #6e6e73;
+  --fond: #f5f5f7;
+  --blanc: #fff;
+  --noir: #000;
+  --trait: rgba(0,0,0,.1);
+  --police: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --large: 1120px;
+  --rayon: 28px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.5 var(--police); color: var(--encre); background: var(--blanc); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 1.03; letter-spacing: -0.035em; font-weight: 700; }
+h2 { font-size: clamp(2.1rem, 5.2vw, 3.75rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; }
+h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.14; letter-spacing: -0.02em; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; border-radius: 6px; }
+.cadre { width: min(100% - 44px, var(--large)); margin-inline: auto; }
+.bloc { padding-block: clamp(80px, 11vw, 150px); }
+.tete { max-width: 760px; }
+.tete.centre { margin-inline: auto; text-align: center; }
+.tete p { margin-top: 18px; font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.4; color: var(--gris); letter-spacing: -0.01em; }
+
+/* Boutons : la réponse est immédiate, à l'appui */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--bleu); color: #fff; font: 500 1.0625rem var(--police); letter-spacing: -0.01em; text-decoration: none; cursor: pointer; transition: transform .1s ease-out, background .15s; -webkit-tap-highlight-color: transparent; }
+.bouton:hover { background: var(--bleu-presse); }
+.bouton:active { transform: scale(.97); background: var(--bleu-presse); }
+.bouton.second { background: rgba(0,0,0,.06); color: var(--encre); }
+.bouton.second:hover, .bouton.second:active { background: rgba(0,0,0,.11); }
+.bouton.petit { min-height: 38px; padding: 0 16px; font-size: .9375rem; }
+.bouton svg { width: 17px; height: 17px; flex: none; }
+
+.maquette { background: var(--encre); color: #f5f5f7; text-align: center; font-size: .8125rem; padding: 9px 16px; }
+
+/* Barre du haut : une couche translucide, le contenu défile dessous */
+.entete { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--trait); }
+.entete .cadre { display: flex; align-items: center; gap: 18px; height: 60px; }
+.marque { display: flex; align-items: center; text-decoration: none; }
+.marque img { width: 50px; height: 50px; object-fit: contain; }
+.entete nav { margin-left: auto; display: flex; gap: 4px; }
+.entete nav a { text-decoration: none; font-size: .9375rem; color: #333336; letter-spacing: -0.01em; padding: 7px 14px; border-radius: 999px; transition: color .2s, background .2s; }
+.entete nav a:hover { color: var(--noir); background: rgba(0,0,0,.04); }
+.entete nav a.actif { color: var(--noir); background: rgba(0,0,0,.08); }
+
+/* Ouverture */
+.ouverture { text-align: center; padding-top: clamp(56px, 8vw, 104px); }
+.ouverture .sous { max-width: 640px; margin: 22px auto 0; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.35; letter-spacing: -0.015em; color: var(--gris); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+
+/* Avant / après : la photo suit le doigt */
+.scene { margin-top: clamp(44px, 6vw, 76px); }
+.compare { --pos: 50%; position: relative; width: min(100%, 900px); margin-inline: auto; aspect-ratio: 4 / 3; border-radius: var(--rayon); overflow: hidden; background: #d8dbe0; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; pointer-events: none; -webkit-user-drag: none; }
+.compare .avant { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare .ligne { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.compare .poignee { position: absolute; top: 50%; left: var(--pos); width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%); box-shadow: 0 4px 18px rgba(0,0,0,.28); display: grid; place-items: center; pointer-events: none; transition: transform .16s ease-out; }
+.compare.saisie .poignee { transform: scale(1.14); }
+.compare .poignee svg { width: 24px; height: 24px; }
+.compare .etiq { position: absolute; top: 18px; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font-size: .875rem; font-weight: 500; pointer-events: none; transition: opacity .2s; }
+.compare .etiq.g { left: 18px; }
+.compare .etiq.d { right: 18px; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--bleu); outline-offset: 4px; }
+.legende { margin-top: 18px; color: var(--gris); font-size: .9375rem; }
+
+/* Phrase forte */
+.phrase { text-align: center; }
+.phrase p { max-width: 900px; margin-inline: auto; font-size: clamp(1.7rem, 4.4vw, 3.25rem); line-height: 1.14; letter-spacing: -0.028em; font-weight: 600; color: #86868b; }
+.phrase strong { color: var(--encre); font-weight: 600; }
+
+/* Travaux : quatre grandes tuiles */
+.travaux { background: var(--fond); }
+.tuiles { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tuile { position: relative; overflow: hidden; border-radius: var(--rayon); aspect-ratio: 1 / 1; color: #fff; background: #222; isolation: isolate; }
+.tuile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.tuile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.42) 58%, rgba(0,0,0,.84) 100%); }
+.tuile:hover img { transform: scale(1.04); }
+.tuile .texte { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(22px, 3vw, 38px); }
+.tuile h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.025em; }
+.tuile p { margin-top: 10px; max-width: 44ch; font-size: 1.0625rem; line-height: 1.42; color: rgba(255,255,255,.92); }
+.tuile .pour { margin-top: 12px; font-size: .9375rem; color: rgba(255,255,255,.74); }
+.mention { margin-top: 18px; font-size: .8125rem; color: var(--gris); }
+
+/* Chantiers : fond noir, les vraies photos */
+.chantiers { background: var(--noir); color: #f5f5f7; }
+.chantiers .tete p { color: #a1a1a6; }
+.paires { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.paire { margin: 0; background: #161617; border-radius: var(--rayon); padding: 14px 14px 20px; }
+.paire .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.paire .vue { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 16px; background: #222; }
+.paire .vue:first-child { border-radius: 16px 6px 6px 16px; }
+.paire .vue:last-child { border-radius: 6px 16px 16px 6px; }
+.paire .vue img { width: 100%; height: 100%; object-fit: cover; }
+.paire .vue span { position: absolute; left: 10px; bottom: 10px; padding: 4px 11px; border-radius: 999px; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .8125rem; font-weight: 500; color: #fff; }
+.paire .vue:last-child span { background: var(--bleu); }
+.paire.large .vue { aspect-ratio: 2 / 1; border-radius: 16px; }
+.paire.large .vue img { object-position: 50% 40%; }
+.paire figcaption { padding: 16px 8px 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; }
+.paire figcaption small { display: block; margin-top: 2px; font-size: .9375rem; font-weight: 400; color: #a1a1a6; }
+
+/* Déroulement */
+.etapes { list-style: none; counter-reset: etape; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.etapes li { counter-increment: etape; background: var(--fond); border-radius: 22px; padding: 26px 24px 30px; }
+.etapes li::before { content: counter(etape); display: block; font-size: 3rem; line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: var(--bleu); margin-bottom: 26px; }
+.etapes h3 { font-size: 1.3rem; }
+.etapes p { margin-top: 8px; color: var(--gris); font-size: 1rem; line-height: 1.45; }
+
+/* Devis */
+.devis { background: var(--fond); }
+.devis .grille { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: stretch; }
+.carte { background: #fff; border-radius: var(--rayon); padding: clamp(24px, 3.4vw, 44px); }
+.coordonnees { list-style: none; margin: 0; display: grid; gap: 26px; align-content: start; }
+.coordonnees span { display: block; font-size: .875rem; color: var(--gris); margin-bottom: 2px; }
+.coordonnees a.gros { font-size: clamp(1.6rem, 2.7vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; text-decoration: none; overflow-wrap: anywhere; line-height: 1.15; }
+.coordonnees a.gros:hover { color: var(--bleu); }
+.coordonnees a.mail { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; overflow-wrap: anywhere; }
+.coordonnees a.mail:hover { color: var(--bleu); }
+.coordonnees strong { font-weight: 500; font-size: 1.0625rem; }
+.coordonnees .reseaux { display: flex; gap: 10px; flex-wrap: wrap; }
+form.demande { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
+form.demande .plein { grid-column: 1 / -1; }
+form.demande label { display: block; font-size: .9375rem; font-weight: 500; margin-bottom: 7px; }
+form.demande input, form.demande select, form.demande textarea { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid #d2d2d7; border-radius: 14px; background: #fff; font: 400 1.0625rem var(--police); color: var(--encre); transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; appearance: none; }
+form.demande select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%236e6e73' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 12px; padding-right: 40px; }
+form.demande textarea { min-height: 128px; resize: vertical; }
+form.demande input:focus, form.demande select:focus, form.demande textarea:focus { outline: 0; border-color: var(--bleu); box-shadow: 0 0 0 4px rgba(10,98,214,.18); }
+form.demande .note { color: var(--gris); font-size: .875rem; }
+form.demande .bouton { width: 100%; }
+
+/* Pied */
+.pied { background: var(--fond); border-top: 1px solid var(--trait); color: var(--gris); font-size: .875rem; padding: 26px 0 30px; }
+.pied .cadre { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+.pied .reseaux { display: flex; gap: 22px; }
+.pied .reseaux a { display: inline-flex; align-items: center; gap: 8px; color: var(--encre); font-weight: 500; text-decoration: none; }
+.pied .reseaux svg { width: 22px; height: 22px; }
+.pied .reseaux a:hover { color: var(--bleu); }
+
+/* Barre d'appel sur téléphone */
+.barre-mobile { display: none; }
+
+@media (max-width: 860px) {
+  .entete nav { display: none; }
+  .entete .bouton { margin-left: auto; }
+  .tuiles, .paires, .devis .grille { grid-template-columns: 1fr; }
+  .tuile { aspect-ratio: 4 / 5; }
+  .etapes { grid-template-columns: 1fr 1fr; }
+  .compare { aspect-ratio: 4 / 5; border-radius: 22px; }
+  .pied { padding-bottom: 104px; }
+  .barre-mobile { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(255,255,255,.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 34px rgba(0,0,0,.2), 0 0 0 1px rgba(0,0,0,.06); }
+  .barre-mobile .bouton { min-height: 46px; padding: 0 12px; }
+}
+@media (max-width: 520px) {
+  :root { --rayon: 22px; }
+  .cadre { width: min(100% - 32px, var(--large)); }
+  .actions .bouton { width: 100%; }
+  .etapes { grid-template-columns: 1fr; }
+  .etapes li::before { margin-bottom: 16px; }
+  form.demande { grid-template-columns: 1fr; }
+  form.demande > * { grid-column: 1 / -1; }
+  .paire { padding: 10px 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bouton, .tuile img, .compare .poignee { transition: none; }
+  .tuile:hover img { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .entete, .barre-mobile { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+</style>
+</head>
+<body>
+
+<p class="maquette">Maquette de proposition préparée pour MTH Bâtiment. Ce n'est pas le site officiel.</p>
+
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="#haut" aria-label="MTH Bâtiment, retour en haut de la page">
+      <img src="images/logo.png" alt="MTH Bâtiment" width="46" height="46">
+    </a>
+    <nav aria-label="Menu principal">
+      <a href="#travaux">Travaux</a>
+      <a href="#chantiers">Chantiers</a>
+      <a href="#deroulement">Déroulement</a>
+      <a href="#devis">Contact</a>
+    </nav>
+    <a class="bouton petit" href="#devis">Devis gratuit</a>
+  </div>
+</header>
+
+<main id="haut">
+
+  <section class="ouverture">
+    <div class="cadre">
+      <h1>Votre façade,<br>comme neuve.</h1>
+      <p class="sous">MTH Bâtiment isole, enduit, sable et rejointoie les façades des maisons du Nord et du Pas-de-Calais.</p>
+      <div class="actions">
+        <a class="bouton" href="#devis">Demander un devis gratuit</a>
+        <a class="bouton second" href="tel:+33766632821">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+          07 66 63 28 21
+        </a>
+      </div>
+      <div class="scene">
+        <div class="compare" id="compare">
+          <img src="images/apres.jpg" alt="Extension de maison après les travaux : enduit clair, lisse et régulier" width="1024" height="1536" fetchpriority="high">
+          <img class="avant" src="images/avant.jpg" alt="La même extension avant les travaux : murs en parpaings bruts" width="1024" height="1536">
+          <span class="ligne"></span>
+          <span class="poignee"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <span class="etiq g">Avant</span>
+          <span class="etiq d">Après</span>
+          <input type="range" id="curseur" min="0" max="100" value="50" step="1" aria-label="Comparer la façade avant et après les travaux">
+        </div>
+        <p class="legende">Un chantier MTH Bâtiment. Faites glisser pour comparer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc phrase">
+    <div class="cadre">
+      <p><strong>Un seul artisan vous suit,</strong> du premier appel à la dernière finition. <strong>Le devis est gratuit,</strong> le déplacement aussi.</p>
+    </div>
+  </section>
+
+  <section class="bloc travaux" id="travaux">
+    <div class="cadre">
+      <div class="tete">
+        <h2>Quatre savoir-faire.<br>Une spécialité : la façade.</h2>
+        <p>Une façade qui laisse passer le froid, qui noircit ou dont les joints s'effritent : à chaque problème, sa solution.</p>
+      </div>
+      <div class="tuiles">
+        <article class="tuile">
+          <img src="images/ambiance-isolation.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <div class="texte">
+            <h3>Isolation par l'extérieur</h3>
+            <p>L'isolant est posé sur les murs extérieurs, puis recouvert de sa finition. La maison garde sa chaleur, sans perdre un centimètre à l'intérieur.</p>
+            <p class="pour">Pour des murs froids et une facture de chauffage qui grimpe.</p>
+          </div>
+        </article>
+        <article class="tuile">
+          <img src="images/ambiance-enduit.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <div class="texte">
+            <h3>Enduit projeté</h3>
+            <p>Projeté à la machine, dressé à la main. Il protège le mur de la pluie et lui donne une finition nette, dans la teinte de votre choix.</p>
+            <p class="pour">Pour des murs en parpaings bruts ou un ancien enduit fissuré.</p>
+          </div>
+        </article>
+        <article class="tuile">
+          <img src="images/ambiance-sablage.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <div class="texte">
+            <h3>Sablage</h3>
+            <p>Le sablage décape la brique ou la pierre : peinture, pollution et traces noires disparaissent. Le matériau retrouve sa couleur d'origine.</p>
+            <p class="pour">Pour une façade encrassée ou couverte d'une vieille peinture.</p>
+          </div>
+        </article>
+        <article class="tuile">
+          <img src="images/ambiance-rejointoiement.jpg" alt="" loading="lazy" width="1000" height="1000">
+          <div class="texte">
+            <h3>Rejointoiement</h3>
+            <p>Les anciens joints sont creusés puis refaits un par un. Le mur redevient étanche et les briques sont remises en valeur.</p>
+            <p class="pour">Pour des joints qui s'effritent ou laissent passer l'humidité.</p>
+          </div>
+        </article>
+      </div>
+      <p class="mention">Les quatre photos ci-dessus illustrent les techniques. Les chantiers de MTH Bâtiment sont juste en dessous.</p>
+    </div>
+  </section>
+
+  <section class="bloc chantiers" id="chantiers">
+    <div class="cadre">
+      <div class="tete">
+        <h2>Nos chantiers. Avant, après.</h2>
+        <p>Des photos prises sur place, par nous, avant de commencer et une fois le travail terminé.</p>
+      </div>
+      <div class="paires">
+        <figure class="paire">
+          <div class="duo">
+            <div class="vue"><img src="images/facade-avant.jpg" alt="Façade de maison avant les travaux, échafaudage en place" loading="lazy" width="460" height="480"><span>Avant</span></div>
+            <div class="vue"><img src="images/facade-apres.jpg" alt="La même façade après les travaux, enduit clair" loading="lazy" width="460" height="480"><span>Après</span></div>
+          </div>
+          <figcaption>Façade de maison de ville</figcaption>
+        </figure>
+        <figure class="paire">
+          <div class="duo">
+            <div class="vue"><img src="images/pignon-avant.jpg" alt="Pignon de maison avant les travaux" loading="lazy" width="612" height="614"><span>Avant</span></div>
+            <div class="vue"><img src="images/pignon-apres.jpg" alt="Le même pignon après les travaux, aspect brique" loading="lazy" width="598" height="598"><span>Après</span></div>
+          </div>
+          <figcaption>Pignon sur rue</figcaption>
+        </figure>
+        <figure class="paire">
+          <div class="duo">
+            <div class="vue"><img src="images/mur-avant.jpg" alt="Mur de côté en parpaings avant les travaux" loading="lazy" width="612" height="611"><span>Avant</span></div>
+            <div class="vue"><img src="images/mur-apres.jpg" alt="Le même mur après les travaux, aspect brique" loading="lazy" width="614" height="611"><span>Après</span></div>
+          </div>
+          <figcaption>Mur de côté</figcaption>
+        </figure>
+        <figure class="paire">
+          <div class="duo">
+            <div class="vue"><img src="images/garage1-avant.jpg" alt="Garage avant les travaux, murs jaunis" loading="lazy" width="564" height="669"><span>Avant</span></div>
+            <div class="vue"><img src="images/garage1-apres.jpg" alt="Le même garage après les travaux, enduit gris" loading="lazy" width="577" height="669"><span>Après</span></div>
+          </div>
+          <figcaption>Garage, vue de face</figcaption>
+        </figure>
+        <figure class="paire">
+          <div class="duo">
+            <div class="vue"><img src="images/garage2-avant.jpg" alt="Garage vu de côté avant les travaux" loading="lazy" width="564" height="668"><span>Avant</span></div>
+            <div class="vue"><img src="images/garage2-apres.jpg" alt="Le même garage vu de côté après les travaux, enduit gris" loading="lazy" width="577" height="668"><span>Après</span></div>
+          </div>
+          <figcaption>Garage, vue de côté</figcaption>
+        </figure>
+        <figure class="paire large">
+          <div class="vue"><img src="images/chantier.jpg" alt="Échafaudage monté sur la façade d'une maison pendant un chantier MTH Bâtiment" loading="lazy" width="1170" height="725"></div>
+          <figcaption>Chantier en cours<small>Échafaudage en place sur une façade en briques</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="deroulement">
+    <div class="cadre">
+      <div class="tete">
+        <h2>Simple, du début à la fin.</h2>
+      </div>
+      <ol class="etapes">
+        <li>
+          <h3>Vous nous contactez</h3>
+          <p>Par téléphone ou avec le formulaire. Vous nous dites votre ville et les travaux envisagés.</p>
+        </li>
+        <li>
+          <h3>Nous venons voir</h3>
+          <p>Nous nous déplaçons chez vous pour regarder la façade. La visite est gratuite.</p>
+        </li>
+        <li>
+          <h3>Vous recevez le devis</h3>
+          <p>Un devis clair, adapté à votre maison, envoyé rapidement.</p>
+        </li>
+        <li>
+          <h3>Nous faisons le chantier</h3>
+          <p>Le même interlocuteur avant, pendant et après les travaux.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloc devis" id="devis">
+    <div class="cadre">
+      <div class="tete">
+        <h2>Parlons de votre façade.</h2>
+        <p>Dites-nous où se trouve la maison et ce que vous voulez refaire. Nous vous rappelons pour fixer un rendez-vous sur place.</p>
+      </div>
+      <div class="grille">
+        <ul class="carte coordonnees">
+          <li><span>Téléphone</span><a class="gros" href="tel:+33766632821">07 66 63 28 21</a></li>
+          <li><span>E-mail</span><a class="mail" href="mailto:mth-batiment@mail.fr">mth-batiment@mail.fr</a></li>
+          <li><span>Horaires</span><strong>Du lundi au samedi, de 8h00 à 17h30</strong></li>
+          <li><span>Secteur</span><strong>Nord (59) et Pas-de-Calais (62)</strong></li>
+          <li class="reseaux">
+            <a class="bouton second petit" href="https://facebook.com/Mth%20b%C3%A2timent" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.8-4.67 4.54-4.67 1.31 0 2.68.24 2.68.24v2.95h-1.5c-1.5 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/></svg>Facebook</a>
+            <a class="bouton second petit" href="https://instagram.com/Mth_batiment" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          </li>
+        </ul>
+        <form class="carte demande" id="demande">
+          <div>
+            <label for="nom">Votre nom</label>
+            <input id="nom" name="nom" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="tel">Votre téléphone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div>
+            <label for="ville">Ville du chantier</label>
+            <input id="ville" name="ville" autocomplete="address-level2" required>
+          </div>
+          <div>
+            <label for="travail">Travaux souhaités</label>
+            <select id="travail" name="travail">
+              <option>Isolation par l'extérieur</option>
+              <option>Enduit projeté</option>
+              <option>Sablage</option>
+              <option>Rejointoiement</option>
+              <option>Je ne sais pas encore</option>
+            </select>
+          </div>
+          <div class="plein">
+            <label for="message">Votre projet en quelques mots</label>
+            <textarea id="message" name="message" placeholder="Exemple : maison en briques, façade avant, joints abîmés."></textarea>
+          </div>
+          <div class="plein"><button class="bouton" type="submit">Envoyer ma demande de devis</button></div>
+          <p class="note plein" id="etat" role="status">Votre demande s'ouvre dans votre messagerie, prête à être envoyée à MTH Bâtiment.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <p>MTH Bâtiment, spécialiste de la façade.</p>
+    <p>Nord (59) et Pas-de-Calais (62)</p>
+    <p class="reseaux">
+      <a href="https://facebook.com/Mth%20b%C3%A2timent" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.8-4.67 4.54-4.67 1.31 0 2.68.24 2.68.24v2.95h-1.5c-1.5 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/></svg>Facebook</a>
+      <a href="https://instagram.com/Mth_batiment" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    </p>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="bouton second" href="tel:+33766632821">Appeler</a>
+  <a class="bouton" href="#devis">Devis gratuit</a>
+</div>
+
+<script>
+// Avant / après : suivi direct du doigt, interruptible à tout instant
+(function () {
+  var boite = document.getElementById('compare');
+  var champ = boite.querySelector('input');
+  var etiqG = boite.querySelector('.etiq.g'), etiqD = boite.querySelector('.etiq.d');
+  var pos = 50, anim = null, pris = false, decalage = 0;
+
+  function poser(p) {
+    pos = Math.max(0, Math.min(100, p));
+    boite.style.setProperty('--pos', pos + '%');
+    champ.value = Math.round(pos);
+    etiqG.style.opacity = pos < 16 ? 0 : 1;
+    etiqD.style.opacity = pos > 84 ? 0 : 1;
+  }
+  function arreter() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+
+  // Ressort amorti (sans rebond) : part toujours de la position réellement affichée
+  function ressort(cible) {
+    arreter();
+    var v = 0, dernier = performance.now();
+    (function pas(t) {
+      var dt = Math.min(0.032, (t - dernier) / 1000); dernier = t;
+      var k = 120, c = 2 * Math.sqrt(k);
+      v += (k * (cible - pos) - c * v) * dt;
+      poser(pos + v * dt);
+      if (Math.abs(cible - pos) < 0.05 && Math.abs(v) < 0.05) { poser(cible); anim = null; return; }
+      anim = requestAnimationFrame(pas);
+    })(dernier);
+  }
+
+  function depuisPointeur(e) {
+    var r = boite.getBoundingClientRect();
+    return (e.clientX - r.left) / r.width * 100;
+  }
+  boite.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    arreter();
+    pris = true;
+    boite.setPointerCapture(e.pointerId);
+    boite.classList.add('saisie');
+    var p = depuisPointeur(e);
+    // On respecte l'endroit où la poignée est attrapée ; ailleurs, la ligne vient sous le doigt
+    decalage = Math.abs(p - pos) < 6 ? pos - p : 0;
+    if (decalage === 0) ressort(p);
+  });
+  boite.addEventListener('pointermove', function (e) {
+    if (!pris) return;
+    arreter();
+    poser(depuisPointeur(e) + decalage);
+  });
+  function lacher() { pris = false; boite.classList.remove('saisie'); }
+  boite.addEventListener('pointerup', lacher);
+  boite.addEventListener('pointercancel', lacher);
+  champ.addEventListener('input', function () { arreter(); poser(+champ.value); });
+
+  poser(50);
+  // Un seul mouvement à l'arrivée, pour montrer que la photo se compare
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calme && 'IntersectionObserver' in window) {
+    poser(86);
+    var vu = new IntersectionObserver(function (entrees) {
+      if (entrees[0].isIntersecting) { vu.disconnect(); setTimeout(function () { if (!pris) ressort(50); }, 450); }
+    }, { threshold: 0.3 });
+    vu.observe(boite);
+  }
+})();
+
+// Menu : le lien de la section affichée est mis en avant pendant le défilement
+(function () {
+  var liens = [].slice.call(document.querySelectorAll('.entete nav a'));
+  var blocs = liens.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var attente = false;
+  function marquer() {
+    attente = false;
+    var repere = innerHeight * 0.4, actif = -1;
+    blocs.forEach(function (b, i) { if (b && b.getBoundingClientRect().top <= repere) actif = i; });
+    if (scrollY > 200 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actif = liens.length - 1;
+    liens.forEach(function (a, i) {
+      a.classList.toggle('actif', i === actif);
+      if (i === actif) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', function () { if (!attente) { attente = true; requestAnimationFrame(marquer); } }, { passive: true });
+  addEventListener('resize', marquer);
+  addEventListener('load', marquer);
+  marquer();
+})();
+
+// Demande de devis : prépare l'e-mail
+document.getElementById('demande').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var corps = 'Nom : ' + f.nom.value + '\nTéléphone : ' + f.tel.value + '\nVille du chantier : ' + f.ville.value +
+    '\nTravaux souhaités : ' + f.travail.value + '\n\n' + f.message.value;
+  location.href = 'mailto:mth-batiment@mail.fr?subject=' + encodeURIComponent('Demande de devis, ' + f.ville.value) +
+    '&body=' + encodeURIComponent(corps);
+  document.getElementById('etat').textContent = "Votre messagerie doit s'ouvrir avec la demande prête à envoyer. Si rien ne s'ouvre, appelez le 07 66 63 28 21 ou écrivez à mth-batiment@mail.fr.";
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
